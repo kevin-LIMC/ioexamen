@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor IO — Investigación de Operaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">Σ</span>
+        <span class="logo-text">Tutor IO</span>
+      </div>
+      <button class="sidebar-close" id="sidebar-close" aria-label="Cerrar menú">✕</button>
+    </div>
+
+    <nav class="nav-section">
+      <p class="nav-label">Temas</p>
+      <ul class="nav-list" id="topic-list">
+        <li class="nav-item active" data-topic="inventarios">
+          <span class="nav-icon">📦</span>
+          <span>Inventarios</span>
+          <span class="nav-badge">6 modelos</span>
+        </li>
+        <li class="nav-item" data-topic="sensibilidad">
+          <span class="nav-icon">📊</span>
+          <span>Análisis de Sensibilidad</span>
+        </li>
+        <li class="nav-item" data-topic="nolineal">
+          <span class="nav-icon">∂</span>
+          <span>Prog. No Lineal</span>
+        </li>
+        <li class="nav-item" data-topic="espera">
+          <span class="nav-icon">⏱</span>
+          <span>Líneas de Espera</span>
+          <span class="nav-badge">M/M/1 M/M/k</span>
+        </li>
+        <li class="nav-item" data-topic="markov">
+          <span class="nav-icon">🔄</span>
+          <span>Procesos de Markov</span>
+        </li>
+        <li class="nav-item" data-topic="proyectos">
+          <span class="nav-icon">📐</span>
+          <span>Adm. de Proyectos</span>
+          <span class="nav-badge">PERT/CPM</span>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title" id="topbar-title">Inventarios</div>
+      <div class="topbar-score">
+        <span id="score-correct">0</span>✓
+        <span id="score-total">0</span>ejercicios
+      </div>
+    </header>
+
+    <!-- MODE TABS -->
+    <div class="mode-bar">
+      <button class="mode-btn active" data-mode="ejercicio">✏️ Ejercicio</button>
+      <button class="mode-btn" data-mode="explicacion">📖 Explícame</button>
+      <button class="mode-btn" data-mode="flashcard">🃏 Flashcard</button>
+      <button class="mode-btn" data-mode="formulario">🧮 Formulario</button>
+      <button class="mode-btn" data-mode="calculadora">🔢 Calculadoras</button>
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="content-wrapper">
+
+      <!-- MAIN CARD -->
+      <div class="card main-card" id="main-card">
+        <div class="card-tag" id="card-tag">EOQ · Ejercicio</div>
+        <div class="card-body" id="card-body">
+          <div class="empty-state">
+            <div class="empty-icon">Σ</div>
+            <p>Selecciona un tema y presiona <strong>Generar</strong> para comenzar</p>
+          </div>
+        </div>
+
+        <!-- ANSWER SECTION (ejercicio only) -->
+        <div class="answer-section" id="answer-section" style="display:none">
+          <label class="answer-label">Tu procedimiento y respuesta:</label>
+          <textarea class="answer-textarea" id="answer-textarea" placeholder="Escribe aquí tu solución paso a paso..."></textarea>
+        </div>
+
+        <!-- FEEDBACK -->
+        <div class="feedback-box" id="feedback-box" style="display:none"></div>
+
+        <!-- ACTIONS -->
+        <div class="card-actions">
+          <button class="btn btn-primary" id="btn-gen">
+            <span class="btn-icon">⚡</span> Generar
+          </button>
+          <button class="btn btn-secondary" id="btn-check" style="display:none">
+            Revisar respuesta
+          </button>
+          <button class="btn btn-ghost" id="btn-hint" style="display:none">
+            💡 Pista
+          </button>
+          <button class="btn btn-ghost" id="btn-next" style="display:none">
+            Siguiente →
+          </button>
+        </div>
+      </div>
+
+      <!-- FORMULAS SIDEBAR (visible in formulario mode) -->
+      <div class="formulas-panel" id="formulas-panel" style="display:none">
+        <div class="card formula-card" id="formula-content"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- LOADING OVERLAY -->
+  <div class="loading-overlay" id="loading-overlay" style="display:none">
+    <div class="loader-ring"></div>
+    <p class="loader-text" id="loader-text">Generando ejercicio...</p>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
